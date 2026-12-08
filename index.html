@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Báo cáo tháng 11 và kế hoạch tháng 12/2026 - Honda Ô tô Bình Định</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#1A2744;--red:#CC0000;--gold:#F0A500;--green:#2B9348;--orange:#E85D04;
+  --cyan:#0891B2;--purple:#7C3AED;--border:#E2E8F0;--gray:#6B7280;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#EEF1F6;color:var(--navy);font-size:12px;}
+/* TOOLBAR */
+.toolbar{position:sticky;top:0;z-index:200;background:linear-gradient(135deg,#0D1B3E 0%,#1A2744 60%,#8B0000 100%);
+  padding:10px 18px;display:flex;align-items:center;gap:0;box-shadow:0 3px 12px rgba(0,0,0,.35);flex-wrap:wrap;}
+.brand{color:#fff;font-size:13px;font-weight:800;margin-right:14px;white-space:nowrap;}
+.brand span{color:#FFD700;}
+.tabs{display:flex;gap:3px;flex-wrap:wrap;flex:1;}
+.tab{padding:6px 11px;border:none;border-radius:6px 6px 0 0;cursor:pointer;
+  font-size:10.5px;font-weight:600;transition:all .15s;white-space:nowrap;
+  background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);}
+.tab:hover{background:rgba(255,255,255,.22);color:#fff;}
+.tab.active{background:#FFD700;color:#1A2744;}
+/* CONTENT */
+.content{max-width:1280px;margin:0 auto;padding:16px 14px 32px;}
+.panel{display:none;}
+.panel.active{display:block;}
+/* COVER */
+.cover{background:linear-gradient(160deg,#0D1B3E 0%,#1A2744 40%,#8B0000 75%,#CC0000 100%);
+  border-radius:14px;min-height:72vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;padding:40px 24px;
+  position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-50px;right:-50px;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(240,165,0,.2) 0%,transparent 70%);border-radius:50%;}
+.cover::after{content:'';position:absolute;bottom:-80px;left:-80px;width:380px;height:380px;
+  background:radial-gradient(circle,rgba(255,255,255,.05) 0%,transparent 70%);border-radius:50%;}
+.cv-logo{font-size:52px;margin-bottom:14px;}
+.cv-title{font-size:2.4rem;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.5);line-height:1.2;margin-bottom:8px;}
+.cv-sub{font-size:1.2rem;font-weight:700;color:#FFD700;margin-bottom:18px;}
+.cv-line{width:70px;height:4px;background:linear-gradient(90deg,#FFD700,#F0A500);border-radius:2px;margin:14px auto;}
+.cv-info{font-size:1rem;color:rgba(255,255,255,.88);line-height:2;}
+.cv-info strong{color:#FFD700;font-size:1.15rem;}
+.cv-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px;}
+.cv-tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;
+  padding:5px 16px;border-radius:20px;font-size:.82rem;font-weight:600;}
+.cv-tag.gold{background:rgba(240,165,0,.22);border-color:#F0A500;color:#FFD700;}
+/* PAGE HEADER */
+.ph{display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,#0D1B3E 0%,#1A2744 55%,#8B0000 100%);
+  color:#fff;border-radius:10px;padding:12px 18px;margin-bottom:12px;}
+.ph-title{font-size:1rem;font-weight:800;letter-spacing:.3px;}
+.ph-sub{font-size:.74rem;color:#FFD700;margin-top:2px;}
+.ph-right{text-align:right;font-size:.8rem;}
+.ph-right strong{color:#FFD700;font-size:.95rem;}
+/* SUMBAR */
+.sbar{background:linear-gradient(135deg,#0D1B3E,#263559);border-radius:10px;
+  padding:12px 16px;display:flex;flex-wrap:wrap;margin-bottom:14px;}
+.si{color:#fff;text-align:center;flex:1;min-width:90px;padding:4px 8px;border-right:1px solid rgba(255,255,255,.12);}
+.si:last-child{border-right:none;}
+.sv{font-size:1.1rem;font-weight:800;color:#FFD700;}
+.sl{font-size:.7rem;opacity:.8;margin-top:2px;}
+/* KPI */
+.kg{display:grid;gap:10px;margin-bottom:14px;}
+.kg4{grid-template-columns:repeat(4,1fr);}
+.kg3{grid-template-columns:repeat(3,1fr);}
+.kg2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:900px){.kg4,.kg3{grid-template-columns:repeat(2,1fr);}}
+.kc{background:#fff;border-radius:12px;padding:14px 15px;
+  box-shadow:0 1px 5px rgba(0,0,0,.08);border-top:4px solid var(--red);position:relative;}
+.kc.r{border-top-color:var(--red);background:linear-gradient(135deg,#FFF5F5,#fff);}
+.kc.g{border-top-color:var(--green);background:linear-gradient(135deg,#F0FFF4,#fff);}
+.kc.o{border-top-color:var(--orange);background:linear-gradient(135deg,#FFF7ED,#fff);}
+.kc.b{border-top-color:var(--navy);background:linear-gradient(135deg,#EEF2FF,#fff);}
+.kc.c{border-top-color:var(--cyan);background:linear-gradient(135deg,#ECFEFF,#fff);}
+.kl{font-size:.72rem;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.kv{font-size:1.55rem;font-weight:900;line-height:1.1;}
+.km{font-size:.75rem;color:var(--gray);margin-top:3px;}
+.kpct{position:absolute;top:12px;right:12px;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:12px;}
+.pr{background:#FEE2E2;color:#B91C1C;}
+.pg{background:#DCFCE7;color:#15803D;}
+.po{background:#FEF9C3;color:#92400E;}
+.prog{background:var(--border);border-radius:3px;height:5px;margin-top:7px;overflow:hidden;}
+.pf{height:100%;border-radius:3px;}
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr;}}
+/* PANEL */
+.pnl{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.08);margin-bottom:12px;}
+.pnl-h{padding:8px 14px;font-weight:700;font-size:.85rem;color:#fff;}
+.pnl-h.nv{background:linear-gradient(90deg,#0D1B3E,#1A2744);}
+.pnl-h.r{background:linear-gradient(90deg,#8B0000,#CC0000);}
+.pnl-h.o{background:linear-gradient(90deg,#92400E,#E85D04);}
+.pnl-h.g{background:linear-gradient(90deg,#14532D,#2B9348);}
+.pnl-h.c{background:linear-gradient(90deg,#164E63,#0891B2);}
+.pnl-h.p{background:linear-gradient(90deg,#4C1D95,#7C3AED);}
+.pnl-b{padding:12px 14px;}
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem;}
+.tbl th{background:var(--navy);color:#fff;padding:7px 9px;text-align:left;font-weight:600;font-size:.78rem;}
+.tbl th.r{background:var(--red);}
+.tbl th.g{background:var(--green);}
+.tbl td{padding:6px 9px;border-bottom:1px solid var(--border);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:#F9FAFB;}
+.tbl .tot td{background:#EEF2FF;font-weight:700;border-top:2px solid var(--navy);}
+/* BADGE */
+.bdg{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.74rem;font-weight:700;}
+.bdg-g{background:#DCFCE7;color:#15803D;}
+.bdg-o{background:#FEF9C3;color:#92400E;}
+.bdg-r{background:#FEE2E2;color:#B91C1C;}
+.bdg-b{background:#DBEAFE;color:#1D4ED8;}
+/* ALERT */
+.al{border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:.8rem;border-left:4px solid;}
+.al-r{background:#FEF2F2;border-color:var(--red);color:#7F1D1D;}
+.al-o{background:#FFFBEB;border-color:var(--gold);color:#78350F;}
+.al-g{background:#F0FFF4;border-color:var(--green);color:#14532D;}
+/* SOL */
+.sol{list-style:none;}
+.sol li{display:flex;gap:9px;margin-bottom:8px;align-items:flex-start;font-size:.82rem;line-height:1.45;}
+.sn{min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:.7rem;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px;background:var(--navy);}
+.sn.r{background:var(--red);}
+.sn.o{background:var(--orange);}
+.sn.g{background:var(--green);}
+/* CLOSING */
+.closing{background:linear-gradient(160deg,#0D1B3E 0%,#1A3A5C 50%,#CC0000 100%);
+  border-radius:14px;min-height:65vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;padding:40px 24px;}
+.ck{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;
+  padding:14px 20px;min-width:110px;}
+.ck-val{font-size:1.4rem;font-weight:800;color:#FFD700;}
+.ck-lbl{font-size:.72rem;color:rgba(255,255,255,.75);margin-top:3px;}
+/* MKT SUB-TAB */
+.mkt-btn{padding:7px 14px;border:none;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;transition:all .15s;}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="brand">🚗 <span>HONDA BÌNH ĐỊNH</span></div>
+  <div class="tabs">
+    <button class="tab active" onclick="go('p1',this)">📋 Chỉ tiêu T11</button><button class="tab" onclick="go('p2',this)">📅 DT từng tháng</button><button class="tab" onclick="go('p3',this)">📊 So sánh 2025</button><button class="tab" onclick="go('p4',this)">🛡️ Bán BHTT</button><button class="tab" onclick="go('p5',this)">🚐 PM lưu động</button><button class="tab" onclick="go('p6',this)">📦 Tồn kho</button><button class="tab" onclick="go('p7',this)">🎯 KH T12</button>
+  </div>
+</div>
+<div class="content">
+<div id="p1" class="panel active">
+  <div class="ph"><div><div class="ph-title">📋 THỰC HIỆN CHỈ TIÊU T11 &amp; LUỸ KẾ 11T/2026</div><div class="ph-sub">Sheet CHI TIEU TH 11 (số liệu lấy từ sheet DT từng tháng, tỷ lệ tính lại)</div></div><div class="ph-right">T11/2026<br><strong>DT 104,3%</strong></div></div>
+  <div class="kg kg4"><div class="kc r"><div class="kl">🚘 Lượt xe T11</div><div class="kv">456 lượt</div><div class="km">CT: 646</div><div class="prog"><div class="pf" style="width:70.6%;background:var(--red)"></div></div><span class="kpct pr">70,6%</span></div><div class="kc g"><div class="kl">📊 Doanh thu T11</div><div class="kv">2.170 tr</div><div class="km">CT: 2.081 tr (gồm bán lẻ)</div><div class="prog"><div class="pf" style="width:100.0%;background:var(--green)"></div></div><span class="kpct pg">104,3%</span></div><div class="kc r"><div class="kl">🔧 Doanh thu công T11</div><div class="kv">449 tr</div><div class="km">CT: 552 tr</div><div class="prog"><div class="pf" style="width:81.3%;background:var(--red)"></div></div><span class="kpct pr">81,3%</span></div><div class="kc g"><div class="kl">📈 Doanh thu luỹ kế 11T</div><div class="kv">25.205 tr</div><div class="km">CT: 22.934 tr</div><div class="prog"><div class="pf" style="width:100.0%;background:var(--green)"></div></div><span class="kpct pg">109,9%</span></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🚘 Lượt xe T11: chỉ tiêu và thực hiện (số + % đạt)</div><div class="pnl-b"><div style="height:230px"><canvas id="a1"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 So sánh tỉ lệ đạt lượt xe: T11 và luỹ kế 11T</div><div class="pnl-b"><div style="height:230px"><canvas id="a2"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">💰 Doanh thu T11: chỉ tiêu và thực hiện (triệu)</div><div class="pnl-b"><div style="height:230px"><canvas id="a3"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 So sánh tỉ lệ đạt doanh thu: T11 và luỹ kế 11T</div><div class="pnl-b"><div style="height:230px"><canvas id="a4"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🔧 Doanh thu công T11: chỉ tiêu và thực hiện (triệu)</div><div class="pnl-b"><div style="height:230px"><canvas id="a5"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 So sánh tỉ lệ đạt công: T11 và luỹ kế 11T</div><div class="pnl-b"><div style="height:230px"><canvas id="a6"></canvas></div></div></div></div><div class="g3" style="margin-top:14px">
+  <div class="pnl"><div class="pnl-h g">✅ Phân tích hiệu quả</div><div class="pnl-b"><div class="al al-g" style="margin-bottom:6px">Doanh thu T11 2.170/2.081 tr (104,3%); GR 109,3%, PM 103,1%, bán lẻ 141,3%</div><div class="al al-g" style="margin-bottom:6px">Luỹ kế 11T: doanh thu 109,9%, công 95,6%, lượt xe PM 100,6%</div><div class="al al-r" style="margin-bottom:6px">Lượt xe T11 70,6%: GR 49,5% (108/218), BP 59,9%</div><div class="al al-r" style="margin-bottom:6px">Công T11 81,3%: công PM 57,4%, sơn 80,0%; DT PK DV 39,6%</div><div class="al al-r" style="margin-bottom:6px">Luỹ kế: lượt xe GR 59,1%, BP 72,4%; DT BP 85,2%, PM 87,4%; công PM 58,9%</div></div></div>
+  <div class="pnl"><div class="pnl-h o">🎯 Giải pháp và hành động</div><div class="pnl-b"><ul class="sol" style="margin-top:7px"><li><div class="sn o">1</div><div>Lượt xe GR và BP: gọi khách hết bảo hành và khách sửa chữa cũ, báo giá nhanh, phối hợp 30 xe BHTT (nút Bán BHTT)</div></li><li><div class="sn o">2</div><div>Công PM (T11: 62/108 tr): chào công theo cấp bảo dưỡng; công sơn: giao chỉ tiêu theo tuần</div></li><li><div class="sn o">3</div><div>DT PK DV (19/48 tr): bán kèm combo phụ kiện khi giao xe và bảo dưỡng</div></li></ul></div></div>
+  <div class="pnl"><div class="pnl-h nv">⚠ Lưu ý số liệu</div><div class="pnl-b"><div class="al al-o" style="margin-top:8px">⚠ Ô Tổng lượt xe của sheet này (D4, E4) đang ra 369,9 và 207 do công thức thiếu dòng PM; đúng là 645,7 và 456. Báo cáo dùng 645,7 và 456.</div><div class="al al-o" style="margin-top:8px">⚠ Các ô chỉ tiêu năm (cột J đến L) vẫn lệch nhãn PM/GR (DT GR 4.345 là chỉ tiêu của PM; công 6.595 lặp lại chỉ tiêu 11T) nên không dùng. Dòng DT công/TỔNG DT gộp công GR và PM thành một dòng (267/214); sheet DT từng tháng tách 159/152 và 108/62.</div></div></div>
+</div>
+</div>
+<div id="p2" class="panel">
+  <div class="ph"><div><div class="ph-title">📅 DOANH THU VÀ LƯỢT XE THEO THÁNG 2026</div><div class="ph-sub">Sheet DT từng tháng .2026 (T1 đến T11)</div></div><div class="ph-right">Luỹ kế 11T<br><strong>DT 109,9%</strong></div></div>
+  <div class="kg kg4"><div class="kc r"><div class="kl">🚘 Tháng đạt chỉ tiêu lượt xe</div><div class="kv">2/11</div><div class="km">T1 đến T11</div><div class="prog"><div class="pf" style="width:18.2%;background:var(--red)"></div></div><span class="kpct pr">18,2%</span></div><div class="kc r"><div class="kl">📊 Tháng đạt chỉ tiêu doanh thu</div><div class="kv">7/11</div><div class="km">T1 đến T11</div><div class="prog"><div class="pf" style="width:63.6%;background:var(--red)"></div></div><span class="kpct pr">63,6%</span></div><div class="kc r"><div class="kl">🔧 Tháng đạt chỉ tiêu công</div><div class="kv">4/11</div><div class="km">T1 đến T11</div><div class="prog"><div class="pf" style="width:36.4%;background:var(--red)"></div></div><span class="kpct pr">36,4%</span></div><div class="kc r"><div class="kl">✨ GTGT T11</div><div class="kv">35,8 tr</div><div class="km">CT: 159,2 tr</div><div class="prog"><div class="pf" style="width:22.5%;background:var(--red)"></div></div><span class="kpct pr">22,5%</span></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">📊 Doanh thu theo tháng (triệu): chỉ tiêu và thực hiện</div><div class="pnl-b"><div style="height:230px"><canvas id="b1"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📈 So sánh tỉ lệ đạt theo tháng: doanh thu, lượt xe, công</div><div class="pnl-b"><div style="height:230px"><canvas id="b2"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🚘 Lượt xe theo tháng: chỉ tiêu và thực hiện</div><div class="pnl-b"><div style="height:230px"><canvas id="b3"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📈 Tỉ lệ đạt lượt xe theo loại (GR, PM, BP)</div><div class="pnl-b"><div style="height:230px"><canvas id="b4"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🔧 Doanh thu công theo tháng (triệu)</div><div class="pnl-b"><div style="height:230px"><canvas id="b5"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📈 Tỉ lệ đạt công theo loại</div><div class="pnl-b"><div style="height:230px"><canvas id="b6"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">✨ GTGT T11 theo gói (triệu): chỉ tiêu và thực hiện</div><div class="pnl-b"><div style="height:230px"><canvas id="b7"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📈 Tỉ lệ đạt GTGT T11 theo gói</div><div class="pnl-b"><div style="height:230px"><canvas id="b8"></canvas></div></div></div></div><div class="g3" style="margin-top:14px">
+  <div class="pnl"><div class="pnl-h g">✅ Phân tích hiệu quả</div><div class="pnl-b"><div class="al al-g" style="margin-bottom:6px">Doanh thu đạt chỉ tiêu 7/11 tháng, lượt xe 2/11, công 4/11</div><div class="al al-g" style="margin-bottom:6px">Luỹ kế 11T: doanh thu 25.205 tr (109,9%); công GR 119,9%, đồng 102,8%</div><div class="al al-r" style="margin-bottom:6px">Lượt xe luỹ kế 83,8%: GR 59,1%, BP 72,4%</div><div class="al al-r" style="margin-bottom:6px">Công PM chỉ 58,9%; GTGT luỹ kế 50,2%, T11 chỉ 22,5% (35,8/159,2 tr)</div><div class="al al-r" style="margin-bottom:6px">Từ T9 tỉ lệ đạt doanh thu và lượt xe thấp hơn nửa đầu năm</div></div></div>
+  <div class="pnl"><div class="pnl-h o">🎯 Giải pháp và hành động</div><div class="pnl-b"><ul class="sol" style="margin-top:7px"><li><div class="sn o">1</div><div>Xe GR và BP: chiến dịch gọi khách theo tháng, mục tiêu bù phần hụt luỹ kế</div></li><li><div class="sn o">2</div><div>Công PM: chuẩn hóa chào công trong lệnh bảo dưỡng</div></li><li><div class="sn o">3</div><div>GTGT: gói kèm bảo dưỡng; súc rửa động cơ (T11: 2/40 tr), khoang động cơ (3/18 tr) giao chỉ tiêu cho cố vấn</div></li></ul></div></div>
+  <div class="pnl"><div class="pnl-h nv">⚠ Lưu ý số liệu</div><div class="pnl-b"><div class="al al-o" style="margin-top:8px">⚠ Lượt xe tháng 5 đã sửa đúng (PM 249, GR 134). Cột luỹ kế C, D của dòng GR và PM chưa cập nhật (GR 1.454, PM 2.949); báo cáo dùng tổng các tháng (GR 1.339, PM 3.064).</div><div class="al al-o" style="margin-top:8px">⚠ Chỉ tiêu doanh thu nay đã gồm phụ tùng bán lẻ (208 tr mỗi tháng), nên tỉ lệ doanh thu thấp hơn các báo cáo trước.</div></div></div>
+</div>
+</div>
+<div id="p3" class="panel">
+  <div class="ph"><div><div class="ph-title">📊 SO SÁNH THỰC HIỆN 11T/2026 SO VỚI 2025</div><div class="ph-sub">Sheet SO SÁNH</div></div><div class="ph-right">11T/2026<br><strong>DT +51,6%</strong></div></div>
+  <div class="kg kg4"><div class="kc g"><div class="kl">🚘 Lượt xe 11T</div><div class="kv">+11,5%</div><div class="km">5.916 so 5.305</div></div><div class="kc g"><div class="kl">📊 Doanh thu 11T</div><div class="kv">+51,6%</div><div class="km">25.205 so 16.623 tr</div></div><div class="kc g"><div class="kl">🔧 Doanh thu công 11T</div><div class="kv">+28,2%</div><div class="km">6.303 so 4.918 tr</div></div><div class="kc o"><div class="kl">🔨 Lượt xe GR</div><div class="kv">+-7,0%</div><div class="km">1.339 so 1.440</div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🚘 Lượt xe 11T: 2025 và 2026</div><div class="pnl-b"><div style="height:230px"><canvas id="c1"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ 2026/2025 lượt xe (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="c2"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">💰 Doanh thu 11T (triệu): 2025 và 2026</div><div class="pnl-b"><div style="height:230px"><canvas id="c3"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ 2026/2025 doanh thu (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="c4"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🔧 Doanh thu công 11T (triệu): 2025 và 2026</div><div class="pnl-b"><div style="height:230px"><canvas id="c5"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ 2026/2025 công (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="c6"></canvas></div></div></div></div><div class="g3" style="margin-top:14px">
+  <div class="pnl"><div class="pnl-h g">✅ Phân tích hiệu quả</div><div class="pnl-b"><div class="al al-g" style="margin-bottom:6px">Doanh thu tăng 51,6%: GR gấp 2,12 lần (9,6 tr/lượt so 4,2 tr/lượt năm 2025)</div><div class="al al-g" style="margin-bottom:6px">Lượt xe BP +26,7%, PM +22,4%; công +28,2% (SCC +31,7%, sơn +27,6%)</div><div class="al al-r" style="margin-bottom:6px">Lượt xe GR chỉ +-7,0% và PK DV -13,1%</div><div class="al al-r" style="margin-bottom:6px">Doanh thu PM chỉ +4,7%</div></div></div>
+  <div class="pnl"><div class="pnl-h o">🎯 Giải pháp và hành động</div><div class="pnl-b"><ul class="sol" style="margin-top:7px"><li><div class="sn o">1</div><div>Giữ đà BP và công SCC, sơn</div></li><li><div class="sn o">2</div><div>Kéo lượt xe GR và PK DV lên: gọi khách cũ, ưu đãi công</div></li><li><div class="sn o">3</div><div>Doanh thu GR tăng nhờ giá trị mỗi lượt: giữ khi giá phụ tùng tăng</div></li></ul></div></div>
+  <div class="pnl"><div class="pnl-h nv">⚠ Lưu ý số liệu</div><div class="pnl-b"><div class="al al-o" style="margin-top:8px">⚠ Sheet ghi lượt xe 2026: PM 2.949, GR 1.454 (chưa cập nhật sau khi sửa tháng 5); báo cáo dùng tổng các tháng (PM 3.064, GR 1.339). Ô tổng lượt xe 2026 (E3) ghi 2.967 do thiếu dòng PM, đúng là 5.916.</div><div class="al al-o" style="margin-top:8px">⚠ Doanh thu công 2026 đã đủ SCC (6.303 tr, +28,2%).</div></div></div>
+</div>
+</div>
+<div id="p4" class="panel">
+  <div class="ph"><div><div class="ph-title">🛡️ BẢO HIỂM TÁI TỤC (BHTT) – T11 &amp; 11T/2026</div><div class="ph-sub">Sheet Bán BHTT</div></div><div class="ph-right">T11/2026</div></div>
+  <div class="kg kg4"><div class="kc g"><div class="kl">🛡️ BHTT bán T11</div><div class="kv">36 xe</div><div class="km">DT bán: 228,3 tr</div></div><div class="kc c"><div class="kl">💰 BT BH T11</div><div class="kv">690,1 tr</div><div class="km">Thanh toán bồi thường T11</div></div><div class="kc g"><div class="kl">🛡️ BHTT bán 11T</div><div class="kv">266 xe</div><div class="km">DT bán: 1.667,5 tr</div></div><div class="kc c"><div class="kl">💰 BT BH 11T</div><div class="kv">8.671 tr</div><div class="km">929 xe bồi thường</div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🛡️ BHTT T11: số xe bán theo hãng</div><div class="pnl-b"><div style="height:230px"><canvas id="d1"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">💰 BHTT T11: DT bán và bồi thường theo hãng (triệu)</div><div class="pnl-b"><div style="height:230px"><canvas id="d2"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h r">🎯 Phân bổ 30 xe BHTT T12 theo DT bồi thường luỹ kế (xe)</div><div class="pnl-b"><div style="height:230px"><canvas id="d3"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 So sánh tỉ trọng bồi thường và tỉ trọng phân bổ (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="d4"></canvas></div></div></div></div><div class="g2" style="margin-top:14px">
+  <div class="pnl"><div class="pnl-h r">📋 Phân bổ 30 xe BHTT T12 (cao xuống thấp theo DT bồi thường 11T)</div><div class="pnl-b"><table class="tbl"><thead><tr><th>Đơn vị BH</th><th>BT BH 11T (tr)</th><th>Phân bổ T12 (xe)</th></tr></thead><tbody><tr><td>Hàng Không</td><td>1.208,1</td><td><b>4</b></td></tr><tr><td>Bảo Việt</td><td>1.195,0</td><td><b>4</b></td></tr><tr><td>BIDV</td><td>1.121,0</td><td><b>4</b></td></tr><tr><td>TASCO</td><td>1.108,6</td><td><b>4</b></td></tr><tr><td>PJICO</td><td>788,5</td><td><b>3</b></td></tr><tr><td>Bưu Điện</td><td>465,1</td><td><b>2</b></td></tr><tr><td>Hùng Vương</td><td>463,9</td><td><b>2</b></td></tr><tr><td>Liberty</td><td>431,5</td><td><b>1</b></td></tr><tr><td>PVI</td><td>357,4</td><td><b>1</b></td></tr><tr><td>LPBank</td><td>353,8</td><td><b>1</b></td></tr><tr><td>BSH</td><td>240,4</td><td><b>1</b></td></tr><tr><td>Vietin</td><td>238,4</td><td><b>1</b></td></tr><tr><td>MIC</td><td>210,8</td><td><b>1</b></td></tr><tr><td>AAA</td><td>171,8</td><td><b>1</b></td></tr><tr><td>Bảo Long</td><td>151,5</td><td><b>0</b></td></tr><tr><td>Toàn Cầu</td><td>102,1</td><td><b>0</b></td></tr><tr><td>ABIC</td><td>38,4</td><td><b>0</b></td></tr><tr><td>Bảo Minh</td><td>24,7</td><td><b>0</b></td></tr><tr class="tot"><td><b>TỔNG</b></td><td><b>8.671,0</b></td><td><b>30</b></td></tr></tbody></table></div></div>
+  <div class="pnl"><div class="pnl-h g">🛡️ Luỹ kế 11T theo hãng (xe bán, DT bán, tỉ lệ BT/DT bán)</div><div class="pnl-b"><table class="tbl"><thead><tr><th>Hãng</th><th>Xe bán</th><th>DT bán (tr)</th><th>BT/DT bán</th></tr></thead><tbody><tr><td>Hàng Không</td><td>48</td><td>221,9</td><td>5,4 lần</td></tr><tr><td>Bảo Việt</td><td>22</td><td>181,3</td><td>6,6 lần</td></tr><tr><td>BIDV</td><td>31</td><td>176,7</td><td>6,3 lần</td></tr><tr><td>TASCO</td><td>19</td><td>58,5</td><td>18,9 lần</td></tr><tr><td>PJICO</td><td>33</td><td>247,9</td><td>3,2 lần</td></tr><tr><td>Bưu Điện</td><td>22</td><td>156,9</td><td>3,0 lần</td></tr><tr><td>Hùng Vương</td><td>5</td><td>28,5</td><td>16,3 lần</td></tr><tr><td>Liberty</td><td>19</td><td>140,1</td><td>3,1 lần</td></tr><tr><td>PVI</td><td>16</td><td>119,0</td><td>3,0 lần</td></tr><tr><td>LPBank</td><td>0</td><td>0,0</td><td>–</td></tr><tr><td>BSH</td><td>11</td><td>69,1</td><td>3,5 lần</td></tr><tr><td>Vietin</td><td>0</td><td>0,0</td><td>–</td></tr><tr><td>MIC</td><td>14</td><td>114,9</td><td>1,8 lần</td></tr><tr><td>AAA</td><td>2</td><td>15,5</td><td>11,1 lần</td></tr><tr><td>Bảo Long</td><td>4</td><td>15,2</td><td>9,9 lần</td></tr><tr><td>Toàn Cầu</td><td>20</td><td>111,3</td><td>0,9 lần</td></tr><tr><td>ABIC</td><td>0</td><td>0,0</td><td>–</td></tr><tr><td>Bảo Minh</td><td>0</td><td>10,6</td><td>2,3 lần</td></tr></tbody></table></div></div></div><div class="g3" style="margin-top:14px">
+  <div class="pnl"><div class="pnl-h g">✅ Phân tích hiệu quả</div><div class="pnl-b"><div class="al al-g" style="margin-bottom:6px">T11 bán 36 thẻ, DT bán 228,3 tr (Bưu Điện 12 thẻ, Hàng Không 6, TASCO 4)</div><div class="al al-g" style="margin-bottom:6px">Luỹ kế 11T: 266 thẻ, DT bán 1.667,5 tr; bồi thường 8.671 tr gấp 5,2 lần DT bán</div><div class="al al-r" style="margin-bottom:6px">Bồi thường T11 690,1 tr, riêng TASCO 543,6 tr (78,8%)</div><div class="al al-r" style="margin-bottom:6px">Toàn Cầu bán 111 tr nhưng bồi thường chỉ 102 tr (0,9 lần); Vietin, LPBank, ABIC chưa có thẻ nhưng có bồi thường</div></div></div>
+  <div class="pnl"><div class="pnl-h o">🎯 Giải pháp và hành động</div><div class="pnl-b"><ul class="sol" style="margin-top:7px"><li><div class="sn o">1</div><div>Phân bổ 30 xe T12: 4 xe: Hàng Không, Bảo Việt, BIDV, TASCO; 3 xe: PJICO; 2 xe: Bưu Điện, Hùng Vương; 1 xe: Liberty, PVI, LPBank, BSH, Vietin, MIC, AAA</div></li><li><div class="sn o">2</div><div>Gắn cam kết chuyển xe vào BP cho các hãng nhóm đầu</div></li><li><div class="sn o">3</div><div>LPBank, Vietin: 1 xe để mở quan hệ; Toàn Cầu chưa phân bổ</div></li></ul></div></div>
+  <div class="pnl"><div class="pnl-h nv">⚠ Lưu ý số liệu</div><div class="pnl-b"><div class="al al-o" style="margin-top:8px">⚠ Tiêu đề sheet còn ghi "đến 31.10.2026"; cột tháng 12 trống. Phân bổ 30 xe dùng DT bồi thường luỹ kế 11T theo ghi chú ở dòng 24 (ghi "tháng 11"), áp dụng cho T12.</div></div></div>
+</div>
+</div>
+<div id="p5" class="panel">
+  <div class="ph"><div><div class="ph-title">🚐 PM LƯU ĐỘNG – T11 &amp; 11T/2026</div><div class="ph-sub">Sheet PM. LƯU ĐỘNG</div></div><div class="ph-right">T11/2026</div></div>
+  <div class="kg kg4"><div class="kc g"><div class="kl">🚐 DT PM lưu động T11</div><div class="kv">112 tr</div><div class="km">Chỉ tiêu 90 xe (Phú Yên)</div></div><div class="kc g"><div class="kl">📈 Luỹ kế 11T</div><div class="kv">1.138,7 tr</div><div class="km">Chỉ tiêu 609 xe</div></div><div class="kc c"><div class="kl">📍 Phú Yên trong luỹ kế</div><div class="kv">80,5%</div><div class="km">916,7 tr</div></div><div class="kc c"><div class="kl">🤝 HVN hỗ trợ</div><div class="kv">10 tr</div><div class="km">PM 2 lần T11: 24 tr</div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🚐 Doanh thu PM lưu động (triệu): T11 và luỹ kế 11T</div><div class="pnl-b"><div style="height:230px"><canvas id="e1"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 So sánh tỉ trọng doanh thu theo địa điểm: T11 và luỹ kế (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="e2"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">📍 Chỉ tiêu xe luỹ kế 11T theo địa điểm</div><div class="pnl-b"><div style="height:230px"><canvas id="e3"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Doanh thu trên mỗi xe chỉ tiêu, luỹ kế 11T (triệu/xe)</div><div class="pnl-b"><div style="height:230px"><canvas id="e4"></canvas></div></div></div></div><div class="g3" style="margin-top:14px">
+  <div class="pnl"><div class="pnl-h g">✅ Phân tích hiệu quả</div><div class="pnl-b"><div class="al al-g" style="margin-bottom:6px">T11 thu 112 tr tại Phú Yên (2 lần PM thu 24 tr); luỹ kế 11T 1.138,7 tr</div><div class="al al-g" style="margin-bottom:6px">Phú Yên chiếm 80,5% doanh thu luỹ kế; Quảng Ngãi cho 3,1 tr mỗi xe chỉ tiêu, cao nhất</div><div class="al al-r" style="margin-bottom:6px">Hoài Nhơn không phát sinh trong T11; Quảng Ngãi không có đợt T11</div><div class="al al-r" style="margin-bottom:6px">Chỉ tiêu Phú Yên T11 là 90 xe nhưng file chỉ ghi doanh thu, chưa có số xe thực hiện</div></div></div>
+  <div class="pnl"><div class="pnl-h o">🎯 Giải pháp và hành động</div><div class="pnl-b"><ul class="sol" style="margin-top:7px"><li><div class="sn o">1</div><div>Giữ Phú Yên làm điểm chính, xếp lịch lại Hoài Nhơn và Quảng Ngãi</div></li><li><div class="sn o">2</div><div>Ghi nhận số xe thực tế mỗi đợt để tính tỉ lệ đạt</div></li><li><div class="sn o">3</div><div>Gói giá mềm cho khách non-active</div></li></ul></div></div>
+  <div class="pnl"><div class="pnl-h nv">⚠ Lưu ý số liệu</div><div class="pnl-b"><div class="al al-o" style="margin-top:8px">⚠ Luỹ kế 11T (1.138,7 tr) thấp hơn luỹ kế 10T báo cáo trước (1.179,7 tr) dù T11 thu 112 tr (Quảng Ngãi 172 xuống 129).</div><div class="al al-o" style="margin-top:8px">⚠ PM 2 lần luỹ kế ghi 82 tr, nhưng Phú Yên 106 + Hoài Nhơn 24 + Quảng Ngãi 32 = 162 tr. Tiêu đề sheet còn ghi "T9". Chỉ tiêu tính bằng xe, thực hiện bằng triệu đồng nên không tính được tỉ lệ đạt.</div></div></div>
+</div>
+</div>
+<div id="p6" class="panel">
+  <div class="ph"><div><div class="ph-title">📦 KHO PHỤ TÙNG PHỤ KIỆN – T11/2026</div><div class="ph-sub">Sheet Báo cáo tồn kho</div></div><div class="ph-right">T11/2026</div></div>
+  <div class="kg kg4"><div class="kc g"><div class="kl">📦 Tồn cuối T11</div><div class="kv">2.814,2 tr</div><div class="km">Đầu tháng: 3.192,6 tr</div></div><div class="kc c"><div class="kl">⬇ Nhập T11</div><div class="kv">997,6 tr</div><div class="km"></div></div><div class="kc g"><div class="kl">⬆ Xuất T11</div><div class="kv">1.376,0 tr</div><div class="km">137,9% so với nhập</div></div><div class="kc r"><div class="kl">⚠ Hàng khó bán</div><div class="kv">138,9 tr</div><div class="km">Mugen HVN 94,4 tr</div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">📦 Tồn đầu và tồn cuối T11 theo nhóm (triệu)</div><div class="pnl-b"><div style="height:230px"><canvas id="f1"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ tồn cuối so với tồn đầu (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="f2"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🔄 Nhập và xuất T11 theo nhóm (triệu)</div><div class="pnl-b"><div style="height:230px"><canvas id="f3"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ xuất so với nhập (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="f4"></canvas></div></div></div></div><div class="g3" style="margin-top:14px">
+  <div class="pnl"><div class="pnl-h g">✅ Phân tích hiệu quả</div><div class="pnl-b"><div class="al al-g" style="margin-bottom:6px">Tồn giảm 11,9% (3.192,6 xuống 2.814,2 tr) vì xuất 1.376,0 tr vượt nhập 997,6 tr</div><div class="al al-g" style="margin-bottom:6px">Phụ tùng tồn 1.725,2 tr (đầu tháng 2.039,8), xuất 987,6 tr</div><div class="al al-r" style="margin-bottom:6px">Hàng khó bán 138,9 tr (4,9% tồn): Mugen HVN ép đặt 94,4 tr, lốp 6,1 tr</div><div class="al al-r" style="margin-bottom:6px">Phụ kiện HVN: nhập 28,6, xuất 54,6 tr</div></div></div>
+  <div class="pnl"><div class="pnl-h o">🎯 Giải pháp và hành động</div><div class="pnl-b"><ul class="sol" style="margin-top:7px"><li><div class="sn o">1</div><div>T12 nhập phụ tùng bám mức xuất (khoảng 988 tr)</div></li><li><div class="sn o">2</div><div>Bán kèm bộ Mugen vào gói phụ kiện, báo HVN về hàng ép đặt</div></li><li><div class="sn o">3</div><div>Dùng hàng khuyến mãi tồn cho chương trình T12</div></li></ul></div></div>
+  <div class="pnl"><div class="pnl-h nv">⚠ Lưu ý số liệu</div><div class="pnl-b"><div class="al al-o" style="margin-top:8px">⚠ Đơn vị tồn kho là triệu đồng theo giá trị trong sheet.</div></div></div>
+</div>
+</div>
+<div id="p7" class="panel">
+  <div class="ph"><div><div class="ph-title">🎯 KẾ HOẠCH KINH DOANH DỊCH VỤ T12/2026</div><div class="ph-sub">Sheet KE HOACH.T12</div></div><div class="ph-right">KH T12/2026</div></div>
+  <div class="kg kg4"><div class="kc c"><div class="kl">🚘 KH lượt xe T12</div><div class="kv">693 lượt</div><div class="km">T11: 456 (+52,1%)</div></div><div class="kc c"><div class="kl">💰 KH doanh thu T12</div><div class="kv">2.008 tr</div><div class="km">T11 không gồm bán lẻ: 1.876 (+7,0%)</div></div><div class="kc c"><div class="kl">🔧 KH công T12</div><div class="kv">680 tr</div><div class="km">T11: 449 (+51,4%)</div></div><div class="kc c"><div class="kl">✨ KH GTGT T12</div><div class="kv">165,7 tr</div><div class="km">T11: 35,8 tr</div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🚘 Lượt xe: thực hiện T11 và kế hoạch T12</div><div class="pnl-b"><div style="height:230px"><canvas id="g1"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ KH T12 so với TH T11: lượt xe (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="g2"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">💰 Doanh thu (triệu): thực hiện T11 và kế hoạch T12</div><div class="pnl-b"><div style="height:230px"><canvas id="g3"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ KH T12 so với TH T11: doanh thu (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="g4"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">🔧 Công (triệu): thực hiện T11 và kế hoạch T12</div><div class="pnl-b"><div style="height:230px"><canvas id="g5"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ KH T12 so với TH T11: công (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="g6"></canvas></div></div></div></div><div class="g2" style="margin-top:14px"><div class="pnl"><div class="pnl-h o">✨ GTGT theo gói (triệu): thực hiện T11 và kế hoạch T12</div><div class="pnl-b"><div style="height:230px"><canvas id="g7"></canvas></div></div></div><div class="pnl"><div class="pnl-h nv">📊 Tỉ lệ KH T12 so với TH T11: GTGT (%)</div><div class="pnl-b"><div style="height:230px"><canvas id="g8"></canvas></div></div></div></div><div class="g3" style="margin-top:14px">
+  <div class="pnl"><div class="pnl-h g">✅ Phân tích hiệu quả</div><div class="pnl-b"><div class="al al-g" style="margin-bottom:6px">KH T12 693 lượt xe, 2.008 tr; doanh thu cao hơn T11 không gồm bán lẻ 7,0%</div><div class="al al-g" style="margin-bottom:6px">PM 298 lượt gần mức T11 (249); BP KH 1,80 lần T11</div><div class="al al-r" style="margin-bottom:6px">Lượt xe GR cần 244 (T11: 108, gấp 2,3 lần); BP 133 (T11: 74)</div><div class="al al-r" style="margin-bottom:6px">Công PM KH 116 tr (T11: 62); công GR 216 (T11: 152); GTGT KH 165,7 gấp 4,6 lần T11</div></div></div>
+  <div class="pnl"><div class="pnl-h o">🎯 Giải pháp và hành động</div><div class="pnl-b"><ul class="sol" style="margin-top:7px"><li><div class="sn o">1</div><div>GR: gọi khách hết bảo hành và khách sửa chữa cũ, kiểm tra xe định kỳ</div></li><li><div class="sn o">2</div><div>BP: phối hợp 30 xe BHTT phân bổ, rút ngắn báo giá</div></li><li><div class="sn o">3</div><div>Công PM và GR: chào công theo cấp bảo dưỡng; GTGT: súc rửa động cơ KH 40 tr (T11: 2 tr)</div></li><li><div class="sn o">4</div><div>Báo xưởng hằng ngày so với kế hoạch</div></li></ul></div></div>
+  <div class="pnl"><div class="pnl-h nv">⚠ Lưu ý số liệu</div><div class="pnl-b"><div class="al al-o" style="margin-top:8px">⚠ Tiêu đề sheet còn ghi "T10.26", cột tháng ghi "Tháng 12" nên hiểu là kế hoạch T12; cột thực hiện trống. Ô G7 có số 28 ngoài bảng.</div><div class="al al-o" style="margin-top:8px">⚠ Kế hoạch không có dòng phụ tùng bán lẻ, nên so với thực hiện T11 không gồm bán lẻ (294 tr). Tổng GTGT 165,7 tr khớp tổng các gói.</div></div></div>
+</div>
+</div>
+</div><!-- .content -->
+
+<script>
+// ═══ CONSTANTS ═══
+// 2 màu cho CT/TH: xám CT + 1 màu TH theo phòng
+const CT_COLOR='rgba(209,213,219,0.5)'; const CT_BORDER='#D1D5DB';
+const RED='#CC0000',GOLD='#F0A500',NAVY='#1A2744',GREEN='#2B9348';
+// Đa màu cho biểu đồ hãng xe (LOẠI 3 — theo thứ tự hãng)
+const HANG_COLORS=['#EF4444','#3B82F6','#8B5CF6','#10B981','#F97316','#F59E0B','#06B6D4','#CC0000','#84CC16','#14B8A6','#EC4899','#9CA3AF'];
+
+const charts={};const CTC='#CBD5E1',BLUE='#3B82F6';
+function go(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if(!charts[id]){initCharts(id);charts[id]=true;}
+}
+// ═══ PLUGIN pctPlug — SỐ TRÊN CẢ 2 CỘT CT + TH ═══
+const pctPlug={id:'pct',afterDatasetsDraw(chart){
+  const {ctx,data}=chart;
+  const ct=data.datasets[0]?.data,th=data.datasets[1]?.data;
+  if(!ct||!th)return;
+  ctx.save();
+  // Số trên cột CT
+  const metaCT=chart.getDatasetMeta(0);
+  ct.forEach((val,i)=>{
+    if(!metaCT.data[i]||!val)return;
+    const bar=metaCT.data[i];
+    const lbl=val>=1000?(val/1000).toFixed(1)+'k':String(val);
+    ctx.font='bold 9.5px Arial';
+    const tw=ctx.measureText(lbl).width+6;
+    ctx.fillStyle='rgba(255,255,255,0.85)';
+    ctx.beginPath();
+    ctx.roundRect?ctx.roundRect(bar.x-tw/2,bar.y-16,tw,13,3):ctx.rect(bar.x-tw/2,bar.y-16,tw,13);
+    ctx.fill();ctx.fillStyle='#374151';ctx.textAlign='center';
+    ctx.fillText(lbl,bar.x,bar.y-6);
+  });
+  // Số + badge % trên cột TH
+  const metaTH=chart.getDatasetMeta(1);
+  th.forEach((val,i)=>{
+    if(!metaTH.data[i]||!ct[i])return;
+    const bar=metaTH.data[i],bx=bar.x,by=bar.y;
+    const pc=parseFloat((val/ct[i]*100).toFixed(1));
+    ctx.font='bold 10px Arial';ctx.fillStyle=NAVY;ctx.textAlign='center';
+    ctx.fillText(val>=1000?(val/1000).toFixed(1)+'k':val,bx,by-24);
+    const bg=pc>=100?'#DCFCE7':pc>=85?'#FEF9C3':'#FEE2E2';
+    const fc=pc>=100?'#15803D':pc>=85?'#92400E':'#B91C1C';
+    const lbl=pc.toFixed(1)+'%',tw=ctx.measureText(lbl).width+10;
+    ctx.font='bold 8.5px Arial';ctx.fillStyle=bg;ctx.beginPath();
+    ctx.roundRect?ctx.roundRect(bx-tw/2,by-19,tw,14,3):ctx.rect(bx-tw/2,by-19,tw,14);
+    ctx.fill();ctx.fillStyle=fc;ctx.fillText(lbl,bx,by-9);
+  });
+  ctx.restore();
+}};
+// Plugin số đơn trên 1 dataset
+const lblPlug={id:'lbl',afterDatasetsDraw(chart){
+  const {ctx,data}=chart;ctx.save();
+  chart.getDatasetMeta(0).data.forEach((bar,i)=>{
+    if(!bar)return;
+    const v=data.datasets[0].data[i];
+    ctx.font='bold 10px Arial';ctx.fillStyle=NAVY;ctx.textAlign='center';
+    ctx.fillText(v>=1000?(v/1000).toFixed(0)+'k':v,bar.x,bar.y-7);
+  });
+  ctx.restore();
+}};
+
+const baseO={responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:12}}},
+  scales:{y:{grid:{color:'#F3F4F6'},ticks:{font:{size:9}}},x:{grid:{display:false},ticks:{font:{size:9}}}}};
+
+// 2-màu helper: CT xám + TH 1 màu đặc
+function mk2(id,labels,ctData,thData,thColor,yLabel,stepSize,maxV){
+  const opts={...baseO,layout:{padding:{top:52}},
+    scales:{y:{ticks:{callback:yLabel||(v=>v),font:{size:9}},grid:{color:'#F3F4F6'},...(stepSize?{stepSize}:{}),...(maxV?{max:maxV}:{})},
+      x:{grid:{display:false},ticks:{font:{size:9}}}}};
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:[
+      {label:'Chỉ tiêu',data:ctData,backgroundColor:CT_COLOR,borderColor:CT_BORDER,borderWidth:2},
+      {label:'Thực hiện',data:thData,backgroundColor:thColor,borderRadius:4}
+    ]},
+    plugins:[pctPlug],options:opts});
+}
+// Đa màu helper: cho biểu đồ hãng xe
+function mkHang(id,labels,data,colors){
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:[{label:'Xe bán',data,backgroundColor:colors,borderRadius:5}]},
+    plugins:[lblPlug],
+    options:{...baseO,layout:{padding:{top:24}},plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{size:9}},grid:{color:'#F3F4F6'}},x:{grid:{display:false},ticks:{font:{size:9}}}}}});
+}
+
+
+const PL={id:'pl',afterDatasetsDraw(ch){const o=ch.options.plugins.pl;if(!o)return;const ctx=ch.ctx;ctx.save();ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.fillStyle=NAVY;
+ ch.data.datasets.forEach((ds,i)=>{const m=ch.getDatasetMeta(i);if(ch.config.type==='bar'&&ch.data.datasets.length>1&&ch.data.labels.length>7&&i===0)return;let ls=-1;ds.data.forEach((v,j)=>{if(v!=null)ls=j});
+  m.data.forEach((p,j)=>{const v=ds.data[j];if(v==null)return;if(ch.config.type==='line'&&o.last&&j!==ls)return;const t=o.fmt==='p'?v.toFixed(1)+'%':(Math.abs(v)>=1000?Math.round(v).toLocaleString('vi-VN'):(v%1?v.toFixed(1):String(v)));ctx.fillText(t,p.x,p.y-5)})});
+ if(o.ref){const y=ch.scales.y.getPixelForValue(100);ctx.strokeStyle='#CC0000';ctx.setLineDash([5,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ch.chartArea.left,y);ctx.lineTo(ch.chartArea.right,y);ctx.stroke()}ctx.restore()}};
+function mkB(id,labels,sets,o){o=o||{};const y={grid:{color:'#F3F4F6'},ticks:{font:{size:9}},beginAtZero:true};
+ if(o.ref){const all=sets.flatMap(s=>s.d).filter(v=>v!=null).concat([100]);const mx=Math.ceil((Math.max(...all)+15)/10)*10;y.max=mx;if(o.line){const mn=Math.floor((Math.min(...all)-10)/10)*10;y.beginAtZero=false;y.min=Math.max(0,mn)}}else y.grace='15%';
+ new Chart(document.getElementById(id),{type:o.line?'line':'bar',data:{labels,datasets:sets.map(s=>o.line?{label:s.l,data:s.d,borderColor:s.c,backgroundColor:s.c,borderWidth:2,pointRadius:3,tension:.25,spanGaps:true}:{label:s.l,data:s.d,backgroundColor:s.c,borderRadius:3})},
+  options:{...baseO,layout:{padding:{top:20}},plugins:{legend:{display:sets.length>1,position:'bottom',labels:{font:{size:10},boxWidth:12}},pl:{fmt:o.fmt,ref:o.ref,last:o.last}},scales:{y,x:{grid:{display:false},ticks:{font:{size:9},maxRotation:50,autoSkip:false}}}},plugins:[PL]})}
+function mkK(id,labels,ct,th,color,f){mkB(id,labels,[{l:'Thực hiện T11',d:ct,c:CTC},{l:'Kế hoạch T12',d:th,c:color}],{fmt:'n'})}
+function initP1(){mk2('a1',["Tổng", "PM", "GR", "BP", "PK DV"],[645.7, 275.8, 218.4, 123.6, 28],[456, 249, 108, 74, 25],GOLD,v=>v);mkB('a2',["Tổng", "PM", "GR", "BP", "PK DV"],[{l:"T11",d:[70.6, 90.3, 49.5, 59.9, 89.3],c:GOLD},{l:"Luỹ kế 11T",d:[83.8, 100.6, 59.1, 72.4, 155.0],c:NAVY}],{ref:1,line:0,fmt:'p',last:0});mk2('a3',["Tổng DT", "GR", "PM", "BP", "PK DV", "Bán lẻ"],[2081, 750, 358, 717, 48, 208],[2170, 820, 369, 668, 19, 294],GOLD,v=>v);mkB('a4',["Tổng DT", "GR", "PM", "BP", "PK DV", "Bán lẻ"],[{l:"T11",d:[104.3, 109.3, 103.1, 93.2, 39.6, 141.3],c:GOLD},{l:"Luỹ kế 11T",d:[109.9, 151.8, 87.4, 85.2, 173.4, 68.4],c:NAVY}],{ref:1,line:0,fmt:'p',last:0});mk2('a5',["Tổng công", "Đồng", "Sơn", "Công GR", "Công PM"],[552, 80, 205, 159, 108],[449, 71, 164, 152, 62],GOLD,v=>v);mkB('a6',["Tổng công", "Đồng", "Sơn", "Công GR", "Công PM"],[{l:"T11",d:[81.3, 88.8, 80.0, 95.6, 57.4],c:GOLD},{l:"Luỹ kế 11T",d:[95.6, 102.8, 89.7, 119.9, 58.9],c:NAVY}],{ref:1,line:0,fmt:'p',last:0});}
+function initP2(){mkB('b1',["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"],[{l:"Chỉ tiêu",d:[2168, 1546, 2136, 2106, 2071, 2151, 2238, 2130, 2062, 2244, 2081],c:CTC},{l:"Thực hiện",d:[2789, 2001, 2053, 2611, 2315, 2632, 3372, 1746, 1622, 1894, 2170],c:GOLD}],{ref:0,line:0,fmt:'n',last:0});mkB('b2',["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"],[{l:"Doanh thu",d:[128.6, 129.4, 96.1, 124.0, 111.8, 122.4, 150.7, 82.0, 78.7, 84.4, 104.3],c:GOLD},{l:"Lượt xe",d:[102.2, 100.1, 73.2, 75.2, 83.0, 84.6, 87.1, 84.8, 81.0, 84.1, 70.6],c:BLUE},{l:"Công",d:[129.7, 110.8, 86.5, 93.8, 100.3, 101.5, 98.4, 80.5, 86.8, 81.3, 81.3],c:RED}],{ref:1,line:1,fmt:'p',last:1});mkB('b3',["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"],[{l:"Chỉ tiêu",d:[680, 451, 646, 665, 636, 656, 695, 650, 629, 705, 646],c:CTC},{l:"Thực hiện",d:[695, 451, 473, 500, 528, 555, 605, 551, 509, 593, 456],c:GOLD}],{ref:0,line:0,fmt:'n',last:0});mkB('b4',["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"],[{l:"GR",d:[54.6, 61.5, 61.5, 50.2, 62.9, 65.4, 61.8, 67.1, 58.2, 59.7, 49.5],c:RED},{l:"PM",d:[126.6, 133.0, 81.2, 90.6, 90.2, 97.2, 103.4, 101.7, 103.3, 98.0, 90.3],c:GOLD},{l:"BP",d:[106.6, 85.4, 53.1, 74.2, 75.8, 74.4, 85.7, 71.3, 61.5, 63.7, 59.9],c:BLUE}],{ref:1,line:1,fmt:'p',last:1});mkB('b5',["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"],[{l:"Chỉ tiêu",d:[661, 451, 617, 639, 573, 607, 683, 603, 561, 650, 552],c:CTC},{l:"Thực hiện",d:[858, 500, 534, 600, 574, 616, 672, 485, 487, 528, 449],c:GOLD}],{ref:0,line:0,fmt:'n',last:0});mkB('b6',["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"],[{l:"Công GR",d:[146.9, 181.3, 102.7, 143.5, 130.6, 132.0, 119.2, 76.8, 105.3, 96.8, 95.6],c:RED},{l:"Công PM",d:[78.6, 78.1, 46.3, 39.5, 54.4, 56.7, 54.7, 62.0, 54.4, 70.2, 57.4],c:GOLD},{l:"Đồng",d:[128.0, 83.5, 111.6, 121.4, 112.5, 128.1, 123.8, 81.4, 75.0, 79.4, 88.8],c:BLUE},{l:"Sơn",d:[138.2, 78.5, 84.5, 68.3, 90.9, 87.6, 93.0, 93.4, 92.4, 72.9, 80.0],c:GREEN}],{ref:1,line:1,fmt:'p',last:1});mk2('b7',["kim phun", "buồng đốt", "khoang động cơ", "dàn lạnh", "nội thất", "ngoại thất", "Tẩy ố kính", "khử mùi", "Súc rửa động cơ"],[22.5, 25, 18, 24, 5.9, 4.8, 7, 12, 40],[9, 10, 3, 10, 0, 0, 1, 0.8, 2],GOLD,v=>v);mkB('b8',["kim phun", "buồng đốt", "khoang động cơ", "dàn lạnh", "nội thất", "ngoại thất", "Tẩy ố kính", "khử mùi", "Súc rửa động cơ"],[{l:"% đạt T11",d:[40.0, 40.0, 16.7, 41.7, 0.0, 0.0, 14.3, 6.7, 5.0],c:GOLD}],{ref:1,line:0,fmt:'p',last:0});}
+function initP3(){mk2('c1',["PM", "GR", "BP", "PK DV"],[2503, 1440, 827, 535],[3064, 1339, 1048, 465],GOLD,v=>v);mkB('c2',["PM", "GR", "BP", "PK DV"],[{l:"2026/2025",d:[122.4, 93.0, 126.7, 86.9],c:GOLD}],{ref:1,line:0,fmt:'p',last:0});mk2('c3',["PM", "GR", "BP", "PK", "Bán lẻ"],[3305.6, 6046.0, 5512.9, 568.8, 1189.6],[3459.5, 12802.8, 6700.8, 676.5, 1565.2],GOLD,v=>v);mkB('c4',["PM", "GR", "BP", "PK", "Bán lẻ"],[{l:"2026/2025",d:[104.7, 211.8, 121.5, 118.9, 131.6],c:GOLD}],{ref:1,line:0,fmt:'p',last:0});mk2('c5',["Đồng", "Sơn", "SCC"],[718.2, 1720.8, 2478.6],[843.0, 2196.3, 3264],GOLD,v=>v);mkB('c6',["Đồng", "Sơn", "SCC"],[{l:"2026/2025",d:[117.4, 127.6, 131.7],c:GOLD}],{ref:1,line:0,fmt:'p',last:0});}
+function initP4(){mkB('d1',["TASCO", "Hàng Không", "PVI", "Bảo Việt", "Liberty", "PJICO", "BIDV", "Vietin", "LPBank", "Bảo Long", "BSH", "MIC", "Bưu Điện", "Hùng Vương"],[{l:"Xe bán",d:[4, 6, 3, 1, 1, 2, 3, 0, 0, 0, 2, 1, 12, 1],c:GOLD}],{ref:0,line:0,fmt:'n',last:0});mkB('d2',["TASCO", "Hàng Không", "PVI", "Bảo Việt", "Liberty", "PJICO", "BIDV", "Vietin", "LPBank", "Bảo Long", "BSH", "MIC", "Bưu Điện", "Hùng Vương"],[{l:"DT bán",d:[7.3, 43.2, 27.9, 7.9, 0.6, 19.5, 14.9, 0, 0, 0, 16.2, 7.4, 82.7, 0.6],c:GOLD},{l:"Bồi thường",d:[543.6, 30.7, 26.4, 20.9, 17.0, 16.9, 12.2, 8.2, 5.9, 3.6, 2.0, 1.8, 0.8, 0],c:NAVY}],{ref:0,line:0,fmt:'n',last:0});mkB('d3',["Hàng Không", "Bảo Việt", "BIDV", "TASCO", "PJICO", "Bưu Điện", "Hùng Vương", "Liberty", "PVI", "LPBank", "BSH", "Vietin", "MIC", "AAA"],[{l:"Xe",d:[4, 4, 4, 4, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1],c:RED}],{ref:0,line:0,fmt:'n',last:0});mkB('d4',["Hàng Không", "Bảo Việt", "BIDV", "TASCO", "PJICO", "Bưu Điện", "Hùng Vương", "Liberty", "PVI", "LPBank", "BSH", "Vietin", "MIC", "AAA"],[{l:"Tỉ trọng bồi thường",d:[13.9, 13.8, 12.9, 12.8, 9.1, 5.4, 5.3, 5.0, 4.1, 4.1, 2.8, 2.7, 2.4, 2.0],c:NAVY},{l:"Tỉ trọng phân bổ",d:[13.3, 13.3, 13.3, 13.3, 10.0, 6.7, 6.7, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3],c:RED}],{ref:0,line:0,fmt:'p',last:0});}
+function initP5(){mkB('e1',["Phú Yên", "Hoài Nhơn", "Quảng Ngãi"],[{l:"T11",d:[112, 0, 0],c:GOLD},{l:"Luỹ kế 11T",d:[916.7, 93.0, 129],c:NAVY}],{ref:0,line:0,fmt:'n',last:0});mkB('e2',["Phú Yên", "Hoài Nhơn", "Quảng Ngãi"],[{l:"T11",d:[100.0, 0.0, 0.0],c:GOLD},{l:"Luỹ kế 11T",d:[80.5, 8.2, 11.3],c:NAVY}],{ref:0,line:0,fmt:'p',last:0});mkB('e3',["Phú Yên", "Hoài Nhơn", "Quảng Ngãi"],[{l:"Chỉ tiêu xe",d:[525, 42, 42],c:GOLD}],{ref:0,line:0,fmt:'n',last:0});mkB('e4',["Phú Yên", "Hoài Nhơn", "Quảng Ngãi"],[{l:"Triệu/xe",d:[1.8, 2.2, 3.1],c:GREEN}],{ref:0,line:0,fmt:'n',last:0});}
+function initP6(){mk2('f1',["Nhớt, hóa chất", "Lốp, bình", "Phụ tùng", "PK HBDH", "PK HVN", "KM, quà KM"],[229.8, 77.2, 2039.8, 334.6, 422.7, 88.5],[196.5, 74.5, 1725.2, 333.3, 396.6, 88.1],NAVY,v=>v);mkB('f2',["Nhớt, hóa chất", "Lốp, bình", "Phụ tùng", "PK HBDH", "PK HVN", "KM, quà KM"],[{l:"Tồn cuối/tồn đầu",d:[85.5, 96.4, 84.6, 99.6, 93.8, 99.5],c:NAVY}],{ref:1,line:0,fmt:'p',last:0});mk2('f3',["Nhớt, hóa chất", "Lốp, bình", "Phụ tùng", "PK HBDH", "PK HVN", "KM, quà KM"],[192.2, 36.0, 673.0, 64.0, 28.6, 3.8],[225.4, 38.7, 987.6, 65.4, 54.6, 4.2],NAVY,v=>v);mkB('f4',["Nhớt, hóa chất", "Lốp, bình", "Phụ tùng", "PK HBDH", "PK HVN", "KM, quà KM"],[{l:"Xuất/nhập",d:[117.3, 107.6, 146.7, 102.1, 191.0, 111.8],c:NAVY}],{ref:1,line:0,fmt:'p',last:0});}
+function initP7(){mkK('g1',["PM", "GR", "BP", "PK DV"],[249, 108, 74, 25],[297.8, 244.2, 133.5, 18],GREEN,v=>v);mkB('g2',["PM", "GR", "BP", "PK DV"],[{l:"KH T12/TH T11",d:[119.6, 226.1, 180.3, 72.0],c:GREEN}],{ref:1,line:0,fmt:'p',last:0});mkK('g3',["Công", "GR", "PM", "BP", "PK", "Tổng"],[449, 820, 369, 668, 19, 1876],[680, 816, 387, 774, 31, 2008],GREEN,v=>v);mkB('g4',["Công", "GR", "PM", "BP", "PK", "Tổng"],[{l:"KH T12/TH T11",d:[151.4, 99.5, 104.9, 115.9, 163.2, 107.0],c:GREEN}],{ref:1,line:0,fmt:'p',last:0});mkK('g5',["Công GR", "Công PM", "Đồng", "Sơn"],[152, 62, 71, 164],[216, 116, 80, 268],GREEN,v=>v);mkB('g6',["Công GR", "Công PM", "Đồng", "Sơn"],[{l:"KH T12/TH T11",d:[142.1, 187.1, 112.7, 163.4],c:GREEN}],{ref:1,line:0,fmt:'p',last:0});mkK('g7',["kim phun", "buồng đốt", "khoang động cơ", "dàn lạnh", "nội thất", "ngoại thất", "Tẩy ố kính", "khử mùi", "Súc rửa động cơ"],[9, 10, 3, 10, 0, 0, 1, 0.8, 2],[22, 25, 28, 24, 2.9, 4.8, 7, 12, 40],GREEN,v=>v);mkB('g8',["kim phun", "buồng đốt", "khoang động cơ", "dàn lạnh", "nội thất", "ngoại thất", "Tẩy ố kính", "khử mùi", "Súc rửa động cơ"],[{l:"KH T12/TH T11",d:[244.4, 250.0, 933.3, 240.0, null, null, 700.0, 1500.0, 2000.0],c:GREEN}],{ref:1,line:0,fmt:'p',last:0});}
+function initCharts(id){const f={p1:initP1,p2:initP2,p3:initP3,p4:initP4,p5:initP5,p6:initP6,p7:initP7}[id];if(f)f();}
+document.addEventListener("DOMContentLoaded",()=>{initCharts("p1");charts["p1"]=true;});
+</script>
+</body>
+</html>
